@@ -21,9 +21,9 @@ dp = Dispatcher()
 
 ai_client = OpenAI(
     api_key=AI_API_KEY,
-    base_url="https://api.groq.com/openai/v1",
+    base_url="https://openrouter.ai/api/v1",
 )
-MODEL_NAME = "llama-3.3-70b-versatile"
+MODEL_NAME = "openrouter/free"
 
 SITE_KNOWLEDGE = ""
 
