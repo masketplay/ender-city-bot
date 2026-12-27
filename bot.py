@@ -254,13 +254,10 @@ async def load_website_data():
                         for tag in soup(["script", "style", "nav", "footer"]):
                             tag.decompose()
                         clean_text = " ".join(soup.get_text().split())
-                        texts.append(f"--- Страница {url} ---
-{clean_text[:12000]}")
+                        texts.append(f"--- Страница {url} ---\n{clean_text[:12000]}")
             except Exception as e:
                 print(f"Не удалось прочитать {url}: {e}")
-    SITE_KNOWLEDGE = "
-
-".join(texts)
+    SITE_KNOWLEDGE = "\n\n".join(texts)
     print("Данные с сайта загружены!")
 
 
@@ -271,11 +268,8 @@ async def ask_ai(prompt_text: str) -> str:
         "Если задают вопрос о сервере или правилах — отвечай просто, коротко, понятно и без сложных терминов. "
         f"Код сервера: {SERVER_CODE}. "
         "В первую очередь используй информацию с нашего сайта ниже. "
-        "Если на сайте ответа нет, но вопрос касается самой игры Emergency Hamburg — ответь по общим знаниям об игре.
-
-"
-        f"ИНФОРМАЦИЯ С САЙТА:
-{SITE_KNOWLEDGE}"
+        "Если на сайте ответа нет, но вопрос касается самой игры Emergency Hamburg — ответь по общим знаниям об игре.\n\n"
+        f"ИНФОРМАЦИЯ С САЙТА:\n{SITE_KNOWLEDGE}"
     )
     response = ai_client.chat.completions.create(
         model=MODEL_NAME,
@@ -367,8 +361,7 @@ async def cmd_info(message: types.Message):
 
     lines.append(f"Нарушений за месяц: {v_count}/10")
     lines.append(f"Статус: {status_text}")
-    await message.answer("
-".join(lines))
+    await message.answer("\n".join(lines))
 
 
 @dp.message(CommandStart())
@@ -378,15 +371,12 @@ async def cmd_start(message: types.Message):
     if is_reload:
         await load_website_data()
     text = (
-        "Привет! Я ИИ-помощник сервера «Эндер Сити» по Emergency Hamburg.
-"
-        f"Код сервера: {SERVER_CODE}
-"
+        "Привет! Я ИИ-помощник сервера «Эндер Сити» по Emergency Hamburg.\n"
+        f"Код сервера: {SERVER_CODE}\n"
         "Со мной можно просто пообщаться как с другом или спросить о правилах, регистрации и игре."
     )
     if is_reload:
-        text = "Данные обновлены.
-" + text
+        text = "Данные обновлены.\n" + text
 
     if message.chat.type in ("group", "supergroup"):
         await message.answer(text, reply_markup=get_group_miniapp_keyboard())
@@ -465,8 +455,7 @@ async def answer_question(message: types.Message):
             count, restricted_until = add_violation(target_key, target_handle, "18!", violated_msg)
             log_line = f"пользователь {target_handle} нарушил код 18! — «{violated_msg}» (нарушений за месяц: {count}/10)"
             if restricted_until:
-                log_line += "
-Назначено ограничение на 7 дней."
+                log_line += "\nНазначено ограничение на 7 дней."
             await message.answer(log_line)
             return
 
