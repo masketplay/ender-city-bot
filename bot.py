@@ -2,6 +2,7 @@ import asyncio
 import json
 import os
 import time
+import aiohttp
 from aiohttp import web
 from bs4 import BeautifulSoup
 from aiogram import Bot, Dispatcher, F, types
